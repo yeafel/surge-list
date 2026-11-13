@@ -43,6 +43,7 @@ node tests/loon-vless-reality-parser.test.js
 - 交叉检查：各列表间无「同域名不同策略」冲突，也无关键字规则遮蔽其他列表域名的情况。
 
 ## 自定义规则（2026-11-14）
+- `openAI.list` 重命名为 `custom-ai.list`（原有 OpenAI/ChatGPT 依赖域名保留），并补充 Gemini（gemini/aistudio/makersuite/generativelanguage/bard/deepmind）与 Google Antigravity / Code Assist（antigravity、cloudcode-pa、cloudaicompanion）域名；订阅方需把 `RULE-SET` 路径同步改为 `custom-ai.list`。
 
 - `custom-direct.list` / `custom-proxy.list` / `custom-us.list`：把原先写在 Surge 主配置 `[Rule]` 里的自定义规则按目标策略拆分，主配置只保留 3 条 `RULE-SET`。
 - 拆分为行为等价迁移：迁移前做过交叉检查，49 条规则中不存在「同域名不同策略」或「关键字遮蔽其他规则」的情况。
