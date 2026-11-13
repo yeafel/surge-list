@@ -1,0 +1,23 @@
+# yeafel 自定义规则（按策略拆分，策略由订阅方 RULE-SET 行指定）
+DOMAIN-KEYWORD,opencode
+DOMAIN-SUFFIX,cmbchina.com
+DOMAIN-SUFFIX,cmbchina.cn
+DOMAIN-KEYWORD,cindy
+DOMAIN-KEYWORD,10jqka
+DOMAIN,talk.bz.getui.com
+DOMAIN,stats.jpush.cn
+DOMAIN,mail.me.com
+DOMAIN,zy.jinchancaiji.com
+DOMAIN,iqiyizyapi.com
+DOMAIN,ca.mioffice.cn
+DOMAIN,sdkconfig.ad.xiaomi.com
+DOMAIN,apmplus.volces.com
+DOMAIN,sdk.open.talk.getui.net
+DOMAIN,tracking.miui.com
+DOMAIN,cdn.hugehard.art
+DOMAIN,api.qishui.com
+DOMAIN,qudian.com
+DOMAIN-SUFFIX,lody.ai
+IP-CIDR,101.36.166.16/32,no-resolve
+DOMAIN,lianmengapi.snssdk.com
+DOMAIN,dig.bdurl.net

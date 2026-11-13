@@ -34,3 +34,16 @@ node tests/loon-vless-reality-parser.test.js
 - `DIRECT.list`：删除重复直连规则，去除被 `alicdn.com` 覆盖的 `appdownload.alicdn.com`，并移除会遮蔽广告拦截 URL 规则的 `snssdk.com`。
 - `adblock.list`：删除重复广告域名，将误写成 `DOMAIN-SUFFIX` 的小红书广告 URL 改为 `URL-REGEX`，并移除远程规则集内不应内联的 `REJECT` 策略字段。
 - 补充核查：移除已废弃 `.sgmodule` 的文档引用，修正 `telegram.list` 的 `no-resolve` 拼写和重复 CIDR，清理 `XPTV.list` 行内策略字段，并移除通用列表中会遮蔽专用列表的交叉重复项。
+
+## 2026-11-14 核查记录
+
+- 新增 `custom-direct.list` / `custom-proxy.list` / `custom-us.list`：把 Surge 主配置里 49 条自定义规则按策略拆分外置，主配置对应位置改为 3 条 `RULE-SET`（同一位置、同一策略，行为等价）。
+- `adblock.list`：唯一的 `IP-CIDR` 规则补 `no-resolve`，避免它作为第一条规则对所有域名请求触发 DNS 解析。
+- `openAI.list`：删除被同文件更宽规则覆盖的 `perplexity.ai`、`stripe.com`、`ingest.sentry.io` 三条冗余记录。
+- 交叉检查：各列表间无「同域名不同策略」冲突，也无关键字规则遮蔽其他列表域名的情况。
+
+## 自定义规则（2026-11-14）
+
+- `custom-direct.list` / `custom-proxy.list` / `custom-us.list`：把原先写在 Surge 主配置 `[Rule]` 里的自定义规则按目标策略拆分，主配置只保留 3 条 `RULE-SET`。
+- 拆分为行为等价迁移：迁移前做过交叉检查，49 条规则中不存在「同域名不同策略」或「关键字遮蔽其他规则」的情况。
+- 新增/修改规则时：只需改对应 `.list`，不要在规则行里写策略（策略由订阅方 `RULE-SET` 行指定）。

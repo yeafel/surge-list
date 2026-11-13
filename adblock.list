@@ -17,7 +17,7 @@ DOMAIN-SUFFIX,pangolin-sdk-toutiao.com
 DOMAIN-SUFFIX,ad.xiaomi.com
 DOMAIN,video.market.xiaomi.com
 DOMAIN,adashx.ut.amap.com
-IP-CIDR,139.224.5.157/32
+IP-CIDR,139.224.5.157/32,no-resolve
 DOMAIN,adsmind.gdtimg.com
 URL-REGEX,^https?:\/\/www\.xiaohongshu\.com\/api\/sns\/v1\/ads\/apple\/record
 DOMAIN,ads-img-al.xhscdn.com

@@ -1,0 +1,11 @@
+# yeafel 自定义规则（按策略拆分，策略由订阅方 RULE-SET 行指定）
+DOMAIN,m.dian115.com
+DOMAIN,dian115.com
+DOMAIN,r.slax.com
+DOMAIN,mole.fit
+DOMAIN,ddgksf2013.top
+DOMAIN,ts.818.work
+DOMAIN,usdm.seedex.app
+DOMAIN-SUFFIX,lbkrs.com
+DOMAIN-KEYWORD,longbridge
+DOMAIN-SUFFIX,longportapp.com

@@ -1,0 +1,18 @@
+# yeafel 自定义规则（按策略拆分，策略由订阅方 RULE-SET 行指定）
+DOMAIN-KEYWORD,google
+DOMAIN-KEYWORD,antigravity
+DOMAIN-SUFFIX,us.sentry.io
+DOMAIN,us-east-1.hightouch-events.com
+IP-CIDR,182.50.10.67/32,no-resolve
+DOMAIN,browser-intake-datadoghq.com
+DOMAIN,forwarder.workos.com
+DOMAIN-KEYWORD,cursor
+DOMAIN,typesafe.ai
+DOMAIN-KEYWORD,cloudflare
+DOMAIN,api.lab.amplitude.com
+DOMAIN-KEYWORD,us-east-1.on.aws
+DOMAIN-KEYWORD,facebook
+DOMAIN-KEYWORD,fpjs
+DOMAIN-KEYWORD,manus
+DOMAIN-KEYWORD,adobe
+DOMAIN,i.ytimg.com
