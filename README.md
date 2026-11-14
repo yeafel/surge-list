@@ -1,14 +1,18 @@
 # surge-list
 
-## Google 日本专用分流（2026-11-14）
+## Google 独立分流与严格 US 白名单（2026-11-14）
 
 - `custom-google.list` 独立承载 Google / Gemini / AI Studio / Antigravity（AGY）/ Code Assist，以及登录、公共静态资源和 YouTube。
 - 原 `custom-ai.list` 的 Google/Gemini/Antigravity 关键字及 DeepMind 规则已迁出；`custom-us.list` 的 `i.ytimg.com` 已由新列表的 `ytimg.com` 覆盖。
-- Surge 引用：`RULE-SET,https://cdn.jsdelivr.net/gh/yeafel/surge-list@master/custom-google.list,JP,update-interval=86400`。放在广告拦截之后、其他自定义策略和通用 AI/global 列表之前。
-- `JP` 示例为四个机场日本 smart 子组组成的 fallback；只在日本出口间回退。其他 AI 继续 US，原 VPN（新加坡/香港）与 JP-Free 保持不变。
+- Surge 引用：`RULE-SET,https://cdn.jsdelivr.net/gh/yeafel/surge-list@master/custom-google.list,US,update-interval=86400`。放在广告拦截之后、其他自定义策略和通用 AI/global 列表之前。
+- Google 与其他需要美国出口的服务共用严格筛选的 `US`：四机场子组组成 fallback；只允许已测美国出口，不额外建立 AGY/JP 专用组。其他 VPN（新加坡/香港）保持独立。
 - 节点名称或 IP 国家不保证 Gemini / Antigravity 解锁；账号地区、资格、Google 对 IP 的判断仍需实际登录验证。
 
 仅限个人研究使用。
+
+## Clash / Mihomo
+
+规则可直接复用时使用 `classical/text`；Sukka 使用作者官方 Clash 资源，自有广告列表仅生成必要兼容层。详见 [clash/README.md](clash/README.md)。本仓库不包含真实机场订阅或用户配置。
 
 ## 规则维护说明
 
