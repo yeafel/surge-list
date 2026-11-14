@@ -1,11 +1,7 @@
-# 自定义 AI 规则：OpenAI / ChatGPT / Claude 依赖、Gemini、Google Antigravity（AGY）
+# 自定义 AI 规则：OpenAI / ChatGPT / Claude 依赖及其他非 Google AI 服务
 # 策略由订阅方 RULE-SET 行指定（本仓库示例为 US）
-# 说明：Gemini / Antigravity / Code Assist 的域名都含 google 或 antigravity 关键字，
-#       OpenAI 相关域名都含 openai，因此只用关键字表达，不再逐条罗列（策略同为 US）。
+# Google / Gemini / Antigravity 已拆至 custom-google.list，订阅方应先加载该列表并指定 JP。
 DOMAIN-KEYWORD,openai
-DOMAIN-KEYWORD,google
-DOMAIN-KEYWORD,gemini
-DOMAIN-KEYWORD,antigravity
 DOMAIN-KEYWORD,grok
 DOMAIN-KEYWORD,groq
 DOMAIN-KEYWORD,perplexity
@@ -27,4 +23,3 @@ DOMAIN-SUFFIX,sentry.io
 DOMAIN-SUFFIX,oaistatic.com
 DOMAIN-SUFFIX,oaiusercontent.com
 DOMAIN-SUFFIX,poe.com
-DOMAIN-SUFFIX,deepmind.com

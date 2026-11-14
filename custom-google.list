@@ -1,0 +1,25 @@
+# Google 专用规则：由订阅方指定 JP 策略，必须放在通用 AI / global 规则之前
+# 沿用原有关键字覆盖，包含 Google 登录、Gemini、AI Studio、Google APIs、Antigravity / Code Assist
+DOMAIN-KEYWORD,google
+DOMAIN-KEYWORD,gemini
+DOMAIN-KEYWORD,antigravity
+# Google 共用资源与服务
+DOMAIN-SUFFIX,goog
+DOMAIN-SUFFIX,g.co
+DOMAIN-SUFFIX,gstatic.com
+DOMAIN-SUFFIX,ggpht.com
+DOMAIN-SUFFIX,gmodules.com
+DOMAIN-SUFFIX,gvt0.com
+DOMAIN-SUFFIX,gvt1.com
+DOMAIN-SUFFIX,gvt2.com
+DOMAIN-SUFFIX,gvt3.com
+DOMAIN-SUFFIX,gvt5.com
+DOMAIN-SUFFIX,gvt6.com
+DOMAIN-SUFFIX,1e100.net
+DOMAIN-SUFFIX,recaptcha.net
+DOMAIN-SUFFIX,deepmind.com
+# YouTube（含静态资源；googlevideo.com 已由 google 关键字覆盖）
+DOMAIN-SUFFIX,youtube.com
+DOMAIN-SUFFIX,youtube-nocookie.com
+DOMAIN-SUFFIX,youtu.be
+DOMAIN-SUFFIX,ytimg.com

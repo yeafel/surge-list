@@ -1,5 +1,13 @@
 # surge-list
 
+## Google 日本专用分流（2026-11-14）
+
+- `custom-google.list` 独立承载 Google / Gemini / AI Studio / Antigravity（AGY）/ Code Assist，以及登录、公共静态资源和 YouTube。
+- 原 `custom-ai.list` 的 Google/Gemini/Antigravity 关键字及 DeepMind 规则已迁出；`custom-us.list` 的 `i.ytimg.com` 已由新列表的 `ytimg.com` 覆盖。
+- Surge 引用：`RULE-SET,https://cdn.jsdelivr.net/gh/yeafel/surge-list@master/custom-google.list,JP,update-interval=86400`。放在广告拦截之后、其他自定义策略和通用 AI/global 列表之前。
+- `JP` 示例为四个机场日本 smart 子组组成的 fallback；只在日本出口间回退。其他 AI 继续 US，原 VPN（新加坡/香港）与 JP-Free 保持不变。
+- 节点名称或 IP 国家不保证 Gemini / Antigravity 解锁；账号地区、资格、Google 对 IP 的判断仍需实际登录验证。
+
 仅限个人研究使用。
 
 ## 规则维护说明
