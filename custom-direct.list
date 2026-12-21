@@ -13,11 +13,9 @@ DOMAIN,ca.mioffice.cn
 DOMAIN,sdkconfig.ad.xiaomi.com
 DOMAIN,apmplus.volces.com
 DOMAIN,sdk.open.talk.getui.net
-DOMAIN,tracking.miui.com
 DOMAIN,cdn.hugehard.art
 DOMAIN,api.qishui.com
 DOMAIN,qudian.com
 DOMAIN-SUFFIX,lody.ai
 IP-CIDR,101.36.166.16/32,no-resolve
-DOMAIN,lianmengapi.snssdk.com
 DOMAIN,dig.bdurl.net
