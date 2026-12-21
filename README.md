@@ -63,6 +63,6 @@ node tests/loon-vless-reality-parser.test.js
 
 ## 2026-12-21 核查与更新记录
 
-- 新增 `custom-meta.list`：统一外置 Meta / Facebook 全系产品规则（Facebook、Messenger、Instagram、Threads、Meta / Meta AI、Oculus、Workplace、WhatsApp），全部采用精确 `DOMAIN-SUFFIX` 声明，避免宽泛关键字误杀国内与第三方域名。
+- 新增 `custom-meta.list`：统一外置 Meta / Facebook / Muse 全系产品规则（含 `DOMAIN-KEYWORD,meta` 兜底 `meta.com` / `meta.ai` / `metaaivm.com` 等 Muse Secure VM 基础设施，精确 `DOMAIN-SUFFIX,muse.ai` 承载 Meta Muse 入口与 API，以及 Facebook、Messenger、Instagram、Threads、Oculus、Workplace、WhatsApp）。
 - Loon / Surge 引用：`https://cdn.jsdelivr.net/gh/yeafel/surge-list@master/custom-meta.list`（策略 `US`，置于 `Google-US` 之后、`Custom-US` / `skk-Global` 之前）。
 - `custom-us.list`：移除已由 `custom-meta.list` 统一承载的 `DOMAIN-KEYWORD,facebook`，消除跨列表重复。
