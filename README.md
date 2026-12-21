@@ -60,3 +60,9 @@ node tests/loon-vless-reality-parser.test.js
 - `custom-direct.list` / `custom-proxy.list` / `custom-us.list`：把原先写在 Surge 主配置 `[Rule]` 里的自定义规则按目标策略拆分，主配置只保留 3 条 `RULE-SET`。
 - 拆分为行为等价迁移：迁移前做过交叉检查，49 条规则中不存在「同域名不同策略」或「关键字遮蔽其他规则」的情况。
 - 新增/修改规则时：只需改对应 `.list`，不要在规则行里写策略（策略由订阅方 `RULE-SET` 行指定）。
+
+## 2026-12-21 核查与更新记录
+
+- 新增 `custom-meta.list`：统一外置 Meta / Facebook 全系产品规则（Facebook、Messenger、Instagram、Threads、Meta / Meta AI、Oculus、Workplace、WhatsApp），全部采用精确 `DOMAIN-SUFFIX` 声明，避免宽泛关键字误杀国内与第三方域名。
+- Loon / Surge 引用：`https://cdn.jsdelivr.net/gh/yeafel/surge-list@master/custom-meta.list`（策略 `US`，置于 `Google-US` 之后、`Custom-US` / `skk-Global` 之前）。
+- `custom-us.list`：移除已由 `custom-meta.list` 统一承载的 `DOMAIN-KEYWORD,facebook`，消除跨列表重复。
