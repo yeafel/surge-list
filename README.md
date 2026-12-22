@@ -1,5 +1,26 @@
 # surge-list
 
+## Loon 与 Surge 共用规则
+
+当前入口为 [loon/products](loon/products)。旧列表继续兼容其他订阅，不要在同一个配置里叠加旧的 Meta 或 AI 列表。策略由客户端指定。
+
+| 文件（按先后顺序） | Loon | Surge |
+| --- | --- | --- |
+| reject | REJECT | REJECT |
+| meta | HK | HK |
+| openai | VPN（仅新加坡） | OpenAI-SG（不使用香港兜底） |
+| google、x、anthropic、us | US | US |
+| priority-proxy | VPN | VPN |
+| direct | DIRECT | DIRECT |
+| Sukka domestic、direct、telegram | DIRECT、DIRECT、VPN | DIRECT、DIRECT、VPN |
+| ai | US | US |
+| global、proxy、telegram、Stock | VPN | VPN |
+
+Meta 包括 Muse、账号、聊天、附件及 Meta 旗下服务。X 与 Grok 共用 US。GitHub API 和主站共用 VPN。Google 备用节点组不接管流量。保留两端的 Tailscale、插件例外、局域网与最终规则。Loon 使用 LAN 补充列表，Surge 保持 SYSTEM 规则。
+
+直接维护 products 下的 meta、openai、google、x、anthropic 五个文件。其余带 Generated 注释的文件由根目录自有列表和 Sukka 生成。运行 `python3 scripts/build-loon.py` 后再运行 `python3 tests/loon-products.py`，核对差异后发布。AI 和 global 是 Sukka 的修改版快照，来源见各文件头，许可证见 [AGPL 3.0](loon/LICENSE)。重新生成时需要联网。客户端地址格式为 `https://cdn.jsdelivr.net/gh/yeafel/surge-list@master/loon/products/meta.list`。发布后核对 CDN 和客户端实际加载的条数。
+
+
 ## Google 独立分流与严格 US 白名单（2026-11-14）
 
 - `custom-google.list` 独立承载 Google / Gemini / AI Studio / Antigravity（AGY）/ Code Assist，以及登录、公共静态资源和 YouTube。
@@ -61,15 +82,9 @@ node tests/loon-vless-reality-parser.test.js
 - 拆分为行为等价迁移：迁移前做过交叉检查，49 条规则中不存在「同域名不同策略」或「关键字遮蔽其他规则」的情况。
 - 新增/修改规则时：只需改对应 `.list`，不要在规则行里写策略（策略由订阅方 `RULE-SET` 行指定）。
 
-## 2026-12-21 核查与更新记录
+## 2026-12-21 历史记录（旧配置）
 
 - 新增 `custom-meta.list`：统一外置 Meta / Facebook / Muse 全系产品规则（含 `DOMAIN-KEYWORD,meta` 兜底 `meta.com` / `meta.ai` / `metaaivm.com` 等 Muse Secure VM 基础设施，精确 `DOMAIN-SUFFIX,muse.ai` 承载 Meta Muse 入口与 API，以及 Facebook、Messenger、Instagram、Threads、Oculus、Workplace、WhatsApp）。
 - Loon / Surge 引用：`https://cdn.jsdelivr.net/gh/yeafel/surge-list@master/custom-meta.list`（策略 `US`，置于 `Google-US` 之后、`Custom-US` / `skk-Global` 之前）。
 - `custom-us.list`：移除已由 `custom-meta.list` 统一承载的 `DOMAIN-KEYWORD,facebook`，消除跨列表重复；移除被广告插件拦截的遥测域名 `api.lab.amplitude.com`。
 - 跨列表冲突与误杀治理：`DIRECT.list` 移除与 `Custom-Proxy`/`Stock` 矛盾的 `DOMAIN-KEYWORD,lbkrs`；`Proxy.list` 移除被前置 `US` 规则遮蔽的死规则 `adobe` 与 `www.recaptcha.net`；`custom-direct.list` 移除广告/追踪域 `lianmengapi.snssdk.com`、`tracking.miui.com`；`adblock.list` 移除易误杀合法接口的过宽关键字 `usage`、`tracking`、`crashlytics`，并同步重建 `clash/adblock.list`。
-
-## Loon Mac 分流
-
-`loon/` 只供 Mac 配置使用，根目录仍供其他客户端订阅。将 Meta-US、skk-AI、skk-Global、yeafel-Proxy、yeafel-Telegram 分别指向该目录的 custom-meta、skk-ai、skk-global、Proxy、telegram 列表，保持原顺序。先用本地 HK 规则匹配 muse.ai 和 metaaivm.com，再匹配 Meta 关键字。其他 Meta 服务仍走 US。
-
-2026-12-22 首次生成。运行 `python3 scripts/build-loon.py` 获取 Sukka 最新 AI、Global、Telegram 列表，按类型和匹配值保留首条，检查 diff 后提交。AI 和 Global 文件是修改版快照，采用 [AGPL 3.0](loon/LICENSE)，来源见文件头。Telegram 上游仍直接订阅，仅用于过滤自有补充列表。上游或根目录规则更新后需重新生成。Stock 保留原订阅，不为去除同策略重复项而降低前置规则优先级。
