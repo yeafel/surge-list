@@ -1,0 +1,4 @@
+# Sukka, AGPL 3.0, https://ruleset.skk.moe/List/ip/domestic.conf (2026-12-17, see ../../loon/LICENSE)
+
+IP-CIDR,140.205.1.0/24,no-resolve
+IP-CIDR,162.14.0.0/18,no-resolve

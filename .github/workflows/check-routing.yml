@@ -1,0 +1,17 @@
+name: Check routing lists
+on:
+  push:
+    paths: ['rules/**', 'scripts/build-loon.py', 'tests/loon-products.py', '.github/workflows/check-routing.yml']
+  pull_request:
+    paths: ['rules/**', 'scripts/build-loon.py', 'tests/loon-products.py', '.github/workflows/check-routing.yml']
+permissions:
+  contents: read
+jobs:
+  routing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/build-loon.py --check
+      - run: python3 tests/loon-products.py

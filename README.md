@@ -2,24 +2,9 @@
 
 ## Loon 与 Surge 共用规则
 
-当前入口为 [loon/products](loon/products)。旧列表继续兼容其他订阅，不要在同一个配置里叠加旧的 Meta 或 AI 列表。策略由客户端指定。
+当前维护入口为 [rules/src](rules/src)，客户端订阅 [rules/dist](rules/dist)。Google、Meta/Muse、X/Grok、OpenAI、Anthropic 各自独立。其他规则按美国、普通代理、直连和广告拦截合并。详见[顺序、策略、来源和验证](rules/README.md)。
 
-| 文件（按先后顺序） | Loon | Surge |
-| --- | --- | --- |
-| reject | REJECT | REJECT |
-| meta | HK | HK |
-| openai | VPN（仅新加坡） | OpenAI-SG（不使用香港兜底） |
-| google、x、anthropic、us | US | US |
-| priority-proxy | VPN | VPN |
-| direct | DIRECT | DIRECT |
-| Sukka domestic、direct、telegram | DIRECT、DIRECT、VPN | DIRECT、DIRECT、VPN |
-| ai | US | US |
-| global、proxy、telegram、Stock | VPN | VPN |
-
-Meta 包括 Muse、账号、聊天、附件及 Meta 旗下服务。X 与 Grok 共用 US。GitHub API 和主站共用 VPN。Google 备用节点组不接管流量。保留两端的 Tailscale、插件例外、局域网与最终规则。Loon 使用 LAN 补充列表，Surge 保持 SYSTEM 规则。
-
-直接维护 products 下的 meta、openai、google、x、anthropic 五个文件。其余带 Generated 注释的文件由根目录自有列表和 Sukka 生成。运行 `python3 scripts/build-loon.py` 后再运行 `python3 tests/loon-products.py`，核对差异后发布。AI 和 global 是 Sukka 的修改版快照，来源见各文件头，许可证见 [AGPL 3.0](loon/LICENSE)。重新生成时需要联网。客户端地址格式为 `https://cdn.jsdelivr.net/gh/yeafel/surge-list/loon/products/meta.list`。发布后核对 CDN 和客户端实际加载的条数。
-
+修改后运行 `python3 scripts/build-loon.py` 和 `python3 tests/loon-products.py`，源文件与生成结果一同提交。根目录列表及旧版 loon/products 保留供旧客户端使用，不能与新列表叠加。
 
 ## 历史配置：Google 独立分流与严格 US 白名单（2026-11-14）
 
