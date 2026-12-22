@@ -67,3 +67,9 @@ node tests/loon-vless-reality-parser.test.js
 - Loon / Surge 引用：`https://cdn.jsdelivr.net/gh/yeafel/surge-list@master/custom-meta.list`（策略 `US`，置于 `Google-US` 之后、`Custom-US` / `skk-Global` 之前）。
 - `custom-us.list`：移除已由 `custom-meta.list` 统一承载的 `DOMAIN-KEYWORD,facebook`，消除跨列表重复；移除被广告插件拦截的遥测域名 `api.lab.amplitude.com`。
 - 跨列表冲突与误杀治理：`DIRECT.list` 移除与 `Custom-Proxy`/`Stock` 矛盾的 `DOMAIN-KEYWORD,lbkrs`；`Proxy.list` 移除被前置 `US` 规则遮蔽的死规则 `adobe` 与 `www.recaptcha.net`；`custom-direct.list` 移除广告/追踪域 `lianmengapi.snssdk.com`、`tracking.miui.com`；`adblock.list` 移除易误杀合法接口的过宽关键字 `usage`、`tracking`、`crashlytics`，并同步重建 `clash/adblock.list`。
+
+## Loon Mac 分流
+
+`loon/` 只供 Mac 配置使用，根目录仍供其他客户端订阅。将 Meta-US、skk-AI、skk-Global、yeafel-Proxy、yeafel-Telegram 分别指向该目录的 custom-meta、skk-ai、skk-global、Proxy、telegram 列表，保持原顺序。先用本地 HK 规则匹配 muse.ai 和 metaaivm.com，再匹配 Meta 关键字。其他 Meta 服务仍走 US。
+
+2026-12-22 首次生成。运行 `python3 scripts/build-loon.py` 获取 Sukka 最新 AI、Global、Telegram 列表，按类型和匹配值保留首条，检查 diff 后提交。AI 和 Global 文件是修改版快照，采用 [AGPL 3.0](loon/LICENSE)，来源见文件头。Telegram 上游仍直接订阅，仅用于过滤自有补充列表。上游或根目录规则更新后需重新生成。Stock 保留原订阅，不为去除同策略重复项而降低前置规则优先级。
