@@ -5,16 +5,16 @@
 | 顺序 | 文件 | Loon | Surge | 范围 |
 | --- | --- | --- | --- | --- |
 | 1 | reject.list | REJECT | REJECT | 广告域名和限定路径 |
-| 2 | meta.list | HK | HK | Muse、Meta 登录、聊天、附件和社交产品 |
-| 3 | openai.list | VPN | OpenAI-SG | ChatGPT、Codex、Sora，避免 Surge 的香港兜底 |
+| 2 | meta.list | Muse | Muse | Muse、Meta 登录、聊天、附件和社交产品 |
+| 3 | openai.list | VPN | VPN | ChatGPT、Codex、Sora |
 | 4 | google.list | US | US | Google、Gemini、AGY、YouTube |
-| 5 | x.list | US | US | X、Twitter、Grok、xAI |
+| 5 | x.list | VPN | VPN | X、Twitter、Grok、xAI |
 | 6 | anthropic.list | US | US | Claude、Anthropic |
-| 7 | us.list | US | US | 其他美国出口服务和开发工具 |
+| 7 | us.list | US | US | Cursor、Grok Bot 的 Cursor API 和工作区（cursorvm.com）、其他美国出口服务和开发工具 |
 | 8 | direct.list | DIRECT | DIRECT | 国内 AI、国内服务、媒体、局域网相关域名与直连补充 |
 | 9 | vpn.list | VPN | VPN | 国际 AI、共享登录与支付、普通代理、Telegram 和通用后备 |
 
-订阅示例为 `https://cdn.jsdelivr.net/gh/yeafel/surge-list/rules/dist/meta.list`。Loon 的 Google 备用组不接管流量。直连例外要排在通用后备之前，因为后备含 .ai、.hk 等顶级域。券商列表继续独立订阅。局域网规则由 Loon 的 LAN 或 Surge 的 SYSTEM 补充。保留各设备的 Tailscale、插件例外、GEOIP 与 FINAL。Surge 的通用 VPN 允许香港兜底。
+订阅示例为 `https://cdn.jsdelivr.net/gh/yeafel/surge-list/rules/dist/meta.list`。Loon 的 Google 备用组不接管流量。直连例外要排在通用后备之前，因为后备含 .ai、.hk 等顶级域。券商列表继续独立订阅。局域网规则由 Loon 的 LAN 或 Surge 的 SYSTEM 补充。保留各设备的 Tailscale、插件例外、GEOIP 与 FINAL。VPN 只选新加坡节点。
 
 ## 维护与验证
 

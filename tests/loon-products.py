@@ -16,11 +16,11 @@ cases = {
     "google": "gemini.google.com gemini.google antigravity.google antigravity-unleash.goog cloudcode-pa.googleapis.com daily-cloudcode-pa.googleapis.com aistudio.google.com ai.google.dev youtube.com www.google.com.hk www.google.co.jp accounts.google.com googleusercontent.com",
     "x": "x.com abs.twimg.com t.co twitter.com accounts.x.ai grok.com assets.grokusercontent.com",
     "anthropic": "claude.ai api.anthropic.com bridge.claudeusercontent.com",
-    "us": "opencode.ai openrouter.ai api.openrouter.ai www.openrouter.ai api.cursor.com api2.cursor.sh cursor.com api.groq.com perplexity.ai poe.com gateway.ai.cloudflare.com api.jetbrains.ai",
+    "us": "opencode.ai openrouter.ai api.openrouter.ai www.openrouter.ai api.cursor.com api2.cursor.sh api3.cursor.sh cursorvm.com pod.test.cursorvm.com cursor.com api.groq.com perplexity.ai poe.com gateway.ai.cloudflare.com api.jetbrains.ai",
     "vpn": "github.com api.github.com api.githubcopilot.com metamask.io metacritic.com cloudflare-dns.com challenges.cloudflare.com api.stripe.com m.stripe.network api.sentry.io cdn.workos.com forwarder.workos.com auth0.com api.intercom.io api.statsigapi.net api.mistral.ai api.cohere.ai api.cohere.com api.replicate.com api.together.xyz api.fireworks.ai api.minimax.io api.dify.ai hf.co huggingface.co api.moonshot.ai qwen.ai kimi.ai openxla.org docker.io reddit.com open.longbridge.com api.telegram.org t.me web.telegram.org example.ai example.hk",
     "direct": "segmentfault.com ark.cn-beijing.volces.com developer.volces.com open.bigmodel.cn api.deepseek.com api.moonshot.cn api.siliconflow.cn kimi.com doubao.com apple.com api.xiaomimimo.com lody.ai metadata.google.internal",
     "reject": "ad.doubleclick.net ads.openx.net openx.com adservice.google.com",
-    None: "cursorless.org openxcell.com notstripe.example github.example google.example appview.example segment.example chatgpt.com.example notopenai.com bing.example",
+    None: "cursorless.org cursorvm.com.example openxcell.com notstripe.example github.example google.example appview.example segment.example chatgpt.com.example notopenai.com bing.example",
 }
 telegram = set("""91.108.56.0/22 91.108.4.0/22 91.108.8.0/22 91.108.16.0/22
 91.108.12.0/22 149.154.160.0/20 91.105.192.0/23 91.108.20.0/22 185.76.151.0/24
