@@ -32,3 +32,6 @@ DOMAIN,gateway.ai.cloudflare.com
 # 保留 Adobe 产品域名
 
 DOMAIN-SUFFIX,adobe.com
+
+# 指定 S3 存储桶优先于通用 AWS 规则
+DOMAIN,project-indigo-production.s3.amazonaws.com

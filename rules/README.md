@@ -14,7 +14,9 @@
 | 8 | direct.list | DIRECT | DIRECT | 国内 AI、国内服务、媒体、局域网相关域名与直连补充 |
 | 9 | vpn.list | VPN | VPN | 国际 AI、共享登录与支付、普通代理、Telegram 和通用后备 |
 
-订阅示例为 `https://cdn.jsdelivr.net/gh/yeafel/surge-list/rules/dist/meta.list`。Loon 的 Google 备用组不接管流量。直连例外要排在通用后备之前，因为后备含 .ai、.hk 等顶级域。券商列表继续独立订阅。局域网规则由 Loon 的 LAN 或 Surge 的 SYSTEM 补充。保留各设备的 Tailscale、插件例外、GEOIP 与 FINAL。VPN 只选新加坡节点。
+订阅示例为 `https://cdn.jsdelivr.net/gh/yeafel/surge-list/rules/dist/meta.list`。Google 统一使用 US。直连例外要排在通用后备之前，因为后备含 .ai、.hk 等顶级域。券商列表继续独立订阅。局域网规则由 Loon 的 LAN 或 Surge 的 SYSTEM 补充。保留各设备的 Tailscale、插件例外、GEOIP 与 FINAL。VPN 只选新加坡节点。
+
+四端共用的普通域名直接维护在对应的 src 列表。保留 DOMAIN 与 DOMAIN-SUFFIX 的匹配范围。Project Indigo 的 S3 主机精确命中 us.list，其他 AWS 请求继续由 vpn.list 处理。Gemini 进程规则、Tailscale、Loon 插件直连例外及设备专用规则留在客户端。
 
 ## 维护与验证
 

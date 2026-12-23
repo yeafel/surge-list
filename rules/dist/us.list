@@ -29,3 +29,4 @@ DOMAIN-SUFFIX,windsurf.build
 DOMAIN,api.jetbrains.ai
 DOMAIN,gateway.ai.cloudflare.com
 DOMAIN-SUFFIX,adobe.com
+DOMAIN,project-indigo-production.s3.amazonaws.com
