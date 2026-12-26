@@ -9,7 +9,7 @@ import unittest
 root = Path(__file__).resolve().parents[1]
 build = runpy.run_path(str(root / "scripts/build-loon.py"))
 src, dist = root / "rules/src", root / "rules/dist"
-order = ["reject", "meta", "openai", "google", "x", "anthropic", "us", "direct", "vpn"]
+order = ["reject", "meta", "telegram", "openai", "google", "x", "anthropic", "us", "direct", "vpn"]
 cases = {
     "meta": "muse.ai api.muse.ai hatch.metaaivm.com auth.meta.com accountscenter.meta.com agent.meta.ai gateway.meta.ai edge-chat.meta.ai shortwave.meta.ai s.metaaiusercontent.com s.ecto1usercontent.com meta-agents-apps.workers.dev graph.facebook.com static.xx.fbcdn.net instagram.com threads.net whatsapp.com",
     "openai": "chatgpt.com auth.openai.com api.openai.com codex.openai.com sora.com chat.com files.oaiusercontent.com cdn.oaistatic.com api.oaistatsig.com cdn.openaimerge.com",
@@ -17,7 +17,8 @@ cases = {
     "x": "x.com abs.twimg.com t.co twitter.com accounts.x.ai grok.com assets.grokusercontent.com",
     "anthropic": "claude.ai api.anthropic.com bridge.claudeusercontent.com",
     "us": "project-indigo-production.s3.amazonaws.com opencode.ai openrouter.ai api.openrouter.ai www.openrouter.ai api.cursor.com api2.cursor.sh api3.cursor.sh cursorvm.com pod.test.cursorvm.com cursor.com api.groq.com perplexity.ai poe.com gateway.ai.cloudflare.com api.jetbrains.ai",
-    "vpn": "koreanpornmovie.com cdn.koreanpornmovie.com www.javrate.com son.zhiaon.top media.xnmediaserver.com xnmediaserver.com media.xnmedias.com xnmedias.com x1.i.lencr.org crl.x1.i.lencr.org aplovesoon.com cdn.aplovesoon.com s3.amazonaws.com other.s3.amazonaws.com sub.project-indigo-production.s3.amazonaws.com github.com api.github.com api.githubcopilot.com metamask.io metacritic.com cloudflare-dns.com challenges.cloudflare.com api.stripe.com m.stripe.network api.sentry.io cdn.workos.com forwarder.workos.com auth0.com api.intercom.io api.statsigapi.net api.mistral.ai api.cohere.ai api.cohere.com api.replicate.com api.together.xyz api.fireworks.ai api.minimax.io api.dify.ai hf.co huggingface.co api.moonshot.ai qwen.ai kimi.ai openxla.org docker.io reddit.com open.longbridge.com api.telegram.org t.me web.telegram.org example.ai example.hk",
+    "telegram": "api.telegram.org t.me web.telegram.org cdn-telegram.org tx.me",
+    "vpn": "koreanpornmovie.com cdn.koreanpornmovie.com www.javrate.com son.zhiaon.top media.xnmediaserver.com xnmediaserver.com media.xnmedias.com xnmedias.com x1.i.lencr.org crl.x1.i.lencr.org aplovesoon.com cdn.aplovesoon.com s3.amazonaws.com other.s3.amazonaws.com sub.project-indigo-production.s3.amazonaws.com github.com api.github.com api.githubcopilot.com metamask.io metacritic.com cloudflare-dns.com challenges.cloudflare.com api.stripe.com m.stripe.network api.sentry.io cdn.workos.com forwarder.workos.com auth0.com api.intercom.io api.statsigapi.net api.mistral.ai api.cohere.ai api.cohere.com api.replicate.com api.together.xyz api.fireworks.ai api.minimax.io api.dify.ai hf.co huggingface.co api.moonshot.ai qwen.ai kimi.ai openxla.org docker.io reddit.com open.longbridge.com example.ai example.hk",
     "direct": "segmentfault.com ark.cn-beijing.volces.com developer.volces.com open.bigmodel.cn api.deepseek.com api.moonshot.cn api.siliconflow.cn kimi.com doubao.com apple.com api.xiaomimimo.com lody.ai metadata.google.internal",
     "reject": "ad.doubleclick.net ads.openx.net openx.com adservice.google.com",
     None: "sub.www.javrate.com javrate.com sub.son.zhiaon.top zhiaon.top x2.i.lencr.org notxnmedias.com cursorless.org cursorvm.com.example openxcell.com notstripe.example github.example google.example appview.example segment.example chatgpt.com.example notopenai.com bing.example",
@@ -52,7 +53,7 @@ class Routing(unittest.TestCase):
                     self.assertEqual(actual, expected)
 
     def test_telegram(self):
-        nets = [ipaddress.ip_network(x.split(",")[1]) for x in build["read"](dist / "vpn.list")
+        nets = [ipaddress.ip_network(x.split(",")[1]) for x in build["read"](dist / "telegram.list")
                 if x.startswith("IP-CIDR")]
         self.assertCountEqual(map(str, nets), telegram)
         for addr in ("5.28.195.2", "91.108.200.1", "109.239.140.1", "95.161.64.1"):

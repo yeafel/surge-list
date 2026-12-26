@@ -2,7 +2,7 @@
 
 ## Loon 与 Surge 共用规则
 
-当前维护入口为 [rules/src](rules/src)，客户端订阅 [rules/dist](rules/dist)。Google、Meta/Muse、X/Grok、OpenAI、Anthropic 各自独立。其他规则按美国、普通代理、直连和广告拦截合并。详见[顺序、策略、来源和验证](rules/README.md)。
+当前维护入口为 [rules/src](rules/src)，客户端订阅 [rules/dist](rules/dist)。Google、Meta/Muse、Telegram、X/Grok、OpenAI、Anthropic 各自独立。其他规则按美国、普通代理、直连和广告拦截合并。详见[顺序、策略、来源和验证](rules/README.md)。
 
 修改后运行 `python3 scripts/build-loon.py` 和 `python3 tests/loon-products.py`，源文件与生成结果一同提交。根目录列表及旧版 loon/products 保留供旧客户端使用，不能与新列表叠加。
 

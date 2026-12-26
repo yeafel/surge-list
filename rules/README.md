@@ -5,16 +5,17 @@
 | 顺序 | 文件 | Loon | Surge | 范围 |
 | --- | --- | --- | --- | --- |
 | 1 | reject.list | REJECT | REJECT | 广告域名和限定路径 |
-| 2 | meta.list | Muse | Muse | Muse、Meta 登录、聊天、附件和社交产品 |
-| 3 | openai.list | VPN | VPN | ChatGPT、Codex、Sora |
-| 4 | google.list | US | US | Google、Gemini、AGY、YouTube |
-| 5 | x.list | VPN | VPN | X、Twitter、Grok、xAI |
-| 6 | anthropic.list | US | US | Claude、Anthropic |
-| 7 | us.list | US | US | Cursor、Grok Bot 的 Cursor API 和工作区（cursorvm.com）、其他美国出口服务和开发工具 |
-| 8 | direct.list | DIRECT | DIRECT | 国内 AI、国内服务、媒体、局域网相关域名与直连补充 |
-| 9 | vpn.list | VPN | VPN | 国际 AI、共享登录与支付、普通代理、Telegram 和通用后备 |
+| 2 | meta.list | HK | HK | Muse、Meta 登录、聊天、附件和社交产品 |
+| 3 | telegram.list | HK | HK | Telegram 域名和 IPv4、IPv6 网段 |
+| 4 | openai.list | VPN | VPN | ChatGPT、Codex、Sora |
+| 5 | google.list | US | US | Google、Gemini、AGY、YouTube |
+| 6 | x.list | VPN | VPN | X、Twitter、Grok、xAI |
+| 7 | anthropic.list | US | US | Claude、Anthropic |
+| 8 | us.list | US | US | Cursor、Grok Bot 的 Cursor API 和工作区（cursorvm.com）、其他美国出口服务和开发工具 |
+| 9 | direct.list | DIRECT | DIRECT | 国内 AI、国内服务、媒体、局域网相关域名与直连补充 |
+| 10 | vpn.list | VPN | VPN | 国际 AI、共享登录与支付、普通代理和通用后备 |
 
-订阅示例为 `https://cdn.jsdelivr.net/gh/yeafel/surge-list/rules/dist/meta.list`。Google 统一使用 US。直连例外要排在通用后备之前，因为后备含 .ai、.hk 等顶级域。券商列表继续独立订阅。局域网规则由 Loon 的 LAN 或 Surge 的 SYSTEM 补充。保留各设备的 Tailscale、插件例外、GEOIP 与 FINAL。VPN 只选新加坡节点。
+订阅示例为 `https://cdn.jsdelivr.net/gh/yeafel/surge-list/rules/dist/meta.list`。原先只订阅 vpn.list 的客户端需补订 rules/dist/telegram.list，放在 vpn.list 之前。Google 统一使用 US。直连例外要排在通用后备之前，因为后备含 .ai、.hk 等顶级域。券商列表继续独立订阅。局域网规则由 Loon 的 LAN 或 Surge 的 SYSTEM 补充。保留各设备的 Tailscale、插件例外、GEOIP 与 FINAL。VPN 只选新加坡节点。
 
 四端共用的普通域名直接维护在对应的 src 列表。保留 DOMAIN 与 DOMAIN-SUFFIX 的匹配范围。Project Indigo 的 S3 主机精确命中 us.list，其他 AWS 请求继续由 vpn.list 处理。Gemini 进程规则、Tailscale、Loon 插件直连例外及设备专用规则留在客户端。
 
