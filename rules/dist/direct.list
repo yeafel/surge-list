@@ -135,6 +135,7 @@ DOMAIN,vip.ffzyread1.com
 DOMAIN,vip.ffzy-play3.com
 DOMAIN,vip.ffzyread.com
 DOMAIN,www.imgikzy.com
+DOMAIN,stun.cloudflare.com
 # sukka-domestic
 IP-CIDR,140.205.1.0/24,no-resolve
 IP-CIDR,162.14.0.0/18,no-resolve
