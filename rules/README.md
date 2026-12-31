@@ -34,7 +34,7 @@ git diff -- rules
 
 ## 来源与更新
 
-- 五份独立公司规则和通用规则由本仓库维护。旧根目录列表及 loon/products 保留兼容，不参与新配置的生成。
+- 五份独立公司规则和通用规则由本仓库维护。旧根目录列表及 loon/products 已删除，不参与新配置的生成。
 - Google 地区域名取自 [Google 支持的域名](https://www.google.com/supported_domains)，另补常用服务域名。使用完整后缀避免误命中其他域名。
 - [Telegram 公布的网段](https://core.telegram.org/resources/cidr.txt) 单独存于 src/telegram.list。更新前人工核对新增和删除的网段，同步核对测试中的独立基准。地址段不能用更大的聚合网段替代。历史 5.28.195.2 美国例外、非官方大段及无明确用途的 182.50.10.67 不再强制分流。
 - [Sukka](https://github.com/SukkaW/Surge) 的 [直连](https://ruleset.skk.moe/List/non_ip/direct.conf)、[国内补充](https://ruleset.skk.moe/List/ip/domestic.conf)、[Telegram 域名](https://ruleset.skk.moe/List/non_ip/telegram.conf)、[全球代理](https://ruleset.skk.moe/List/non_ip/global.conf) 和 [AI](https://ruleset.skk.moe/List/non_ip/ai.conf) 使用本地快照或修改版，遵循 [AGPL 3.0](../loon/LICENSE)。2026-12-22 按出口重分配并缩小关键字范围。上游更新不自动进入生产列表，复核差异后再更新 src。

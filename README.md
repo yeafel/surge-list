@@ -4,9 +4,9 @@
 
 当前维护入口为 [rules/src](rules/src)，客户端订阅 [rules/dist](rules/dist)。Google、Meta/Muse、Telegram、X/Grok、OpenAI、Anthropic 各自独立。其他规则按美国、普通代理、直连和广告拦截合并。详见[顺序、策略、来源和验证](rules/README.md)。
 
-修改后运行 `python3 scripts/build-loon.py` 和 `python3 tests/loon-products.py`，源文件与生成结果一同提交。根目录列表及旧版 loon/products 保留供旧客户端使用，不能与新列表叠加。
+修改后运行 `python3 scripts/build-loon.py` 和 `python3 tests/loon-products.py`，源文件与生成结果一同提交。旧根目录列表及 loon/products 已于 2027-01-01 审计后删除，客户端统一订阅 rules/dist。
 
-## 历史配置：Google 独立分流与严格 US 白名单（2026-11-14）
+## 历史配置：Google 独立分流与严格 US 白名单（2026-11-14，根目录列表已删除，仅作记录）
 
 - `custom-google.list` 独立承载 Google / Gemini / AI Studio / Antigravity（AGY）/ Code Assist，以及登录、公共静态资源和 YouTube。
 - 原 `custom-ai.list` 的 Google/Gemini/Antigravity 关键字及 DeepMind 规则已迁出；`custom-us.list` 的 `i.ytimg.com` 已由新列表的 `ytimg.com` 覆盖。

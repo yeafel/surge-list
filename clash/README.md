@@ -4,7 +4,7 @@
 
 ## 最少维护方案
 
-- `custom-google.list`、`custom-ai.list`、`custom-us.list`、`custom-direct.list`、`custom-proxy.list` 等本来兼容的根目录列表，直接以 `behavior: classical` + `format: text` 引用。无需复制全部列表或改为 YAML。
+- `rules/dist/` 下列表直接以 `behavior: classical` + `format: text` 引用（旧根目录 custom-*.list 已于 2027-01-01 删除）。无需复制全部列表或改为 YAML。
 - Sukka 的规则优先使用其官网目录已经发布的 `https://ruleset.skk.moe/Clash/…/*.txt`；不在此镜像维护第三方列表。当前对应 direct/ai/global 官方产物已省略其不支持的 URL/UA 条件。
 - 本目录只为自有 `adblock.list` 生成薄兼容版：`clash/adblock.list`。它保留支持规则的原文、参数和顺序，省略 URL-REGEX / USER-AGENT；**绝不扩大成整域拦截**。
 - 每条省略记录及输入输出 SHA256 见 `adblock-manifest.json`。不支持规则只代表路由核心能力差异，不表示这些 URL 无害。
@@ -24,7 +24,7 @@ rule-providers:
     type: http
     behavior: classical
     format: text
-    url: https://cdn.jsdelivr.net/gh/yeafel/surge-list@master/custom-google.list
+    url: https://cdn.jsdelivr.net/gh/yeafel/surge-list/rules/dist/google.list
     path: ./ruleset/surge-sync/custom-google.list
     interval: 86400
 rules:
