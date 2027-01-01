@@ -10,6 +10,7 @@ GROUPS = {
     "meta": ["meta"],
     "telegram": ["sukka-telegram", "telegram"],
     "openai": ["openai"],
+    "google-media": ["google-media"],
     "google": ["google"],
     "x": ["x"],
     "anthropic": ["anthropic"],

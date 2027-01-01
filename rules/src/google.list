@@ -14,10 +14,6 @@ DOMAIN-SUFFIX,gvt6.com
 DOMAIN-SUFFIX,1e100.net
 DOMAIN-SUFFIX,recaptcha.net
 DOMAIN-SUFFIX,deepmind.com
-DOMAIN-SUFFIX,youtube.com
-DOMAIN-SUFFIX,youtube-nocookie.com
-DOMAIN-SUFFIX,youtu.be
-DOMAIN-SUFFIX,ytimg.com
 DOMAIN-SUFFIX,google
 DOMAIN-SUFFIX,gmail.com
 DOMAIN-SUFFIX,gemini.google
@@ -26,7 +22,6 @@ DOMAIN-SUFFIX,googleapis.com
 DOMAIN-SUFFIX,googleusercontent.com
 DOMAIN-SUFFIX,google.com
 DOMAIN-SUFFIX,google.dev
-DOMAIN-SUFFIX,googlevideo.com
 DOMAIN-SUFFIX,googleapis.cn
 
 # https://www.google.com/supported_domains (2026-12-22) and service hosts
@@ -51,7 +46,6 @@ DOMAIN-SUFFIX,googledomains.com
 DOMAIN-SUFFIX,googleplay.com
 DOMAIN-SUFFIX,googleplex.com
 DOMAIN-SUFFIX,withgoogle.com
-DOMAIN-SUFFIX,youtubei.googleapis.com
 DOMAIN-SUFFIX,google.ad
 DOMAIN-SUFFIX,google.ae
 DOMAIN-SUFFIX,google.com.af

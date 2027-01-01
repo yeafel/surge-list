@@ -1,0 +1,10 @@
+# Google Media / YouTube / YouTube Music / Photos
+DOMAIN-SUFFIX,youtube.com
+DOMAIN-SUFFIX,youtube-nocookie.com
+DOMAIN-SUFFIX,youtu.be
+DOMAIN-SUFFIX,ytimg.com
+DOMAIN-SUFFIX,googlevideo.com
+DOMAIN,youtubei.googleapis.com
+DOMAIN,photos.google.com
+DOMAIN,photos.googleapis.com
+DOMAIN,lh3.googleusercontent.com

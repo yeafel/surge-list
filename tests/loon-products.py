@@ -9,11 +9,12 @@ import unittest
 root = Path(__file__).resolve().parents[1]
 build = runpy.run_path(str(root / "scripts/build-loon.py"))
 src, dist = root / "rules/src", root / "rules/dist"
-order = ["reject", "meta", "telegram", "openai", "google", "x", "anthropic", "us", "direct", "vpn"]
+order = ["reject", "meta", "telegram", "openai", "google-media", "google", "x", "anthropic", "us", "direct", "vpn"]
 cases = {
     "meta": "muse.ai api.muse.ai hatch.metaaivm.com auth.meta.com accountscenter.meta.com agent.meta.ai gateway.meta.ai edge-chat.meta.ai shortwave.meta.ai s.metaaiusercontent.com s.ecto1usercontent.com meta-agents-apps.workers.dev graph.facebook.com static.xx.fbcdn.net instagram.com threads.net whatsapp.com",
     "openai": "chatgpt.com auth.openai.com api.openai.com codex.openai.com sora.com chat.com files.oaiusercontent.com cdn.oaistatic.com api.oaistatsig.com cdn.openaimerge.com",
-    "google": "gemini.google.com gemini.google antigravity.google antigravity-unleash.goog cloudcode-pa.googleapis.com daily-cloudcode-pa.googleapis.com aistudio.google.com ai.google.dev youtube.com www.google.com.hk www.google.co.jp accounts.google.com googleusercontent.com",
+    "google-media": "youtube.com music.youtube.com photos.google.com lh3.googleusercontent.com",
+    "google": "gemini.google.com gemini.google antigravity.google antigravity-unleash.goog cloudcode-pa.googleapis.com daily-cloudcode-pa.googleapis.com aistudio.google.com ai.google.dev www.google.com.hk www.google.co.jp accounts.google.com googleusercontent.com",
     "x": "x.com abs.twimg.com t.co twitter.com accounts.x.ai grok.com assets.grokusercontent.com",
     "anthropic": "claude.ai api.anthropic.com bridge.claudeusercontent.com",
     "us": "project-indigo-production.s3.amazonaws.com opencode.ai openrouter.ai api.openrouter.ai www.openrouter.ai api.cursor.com api2.cursor.sh api3.cursor.sh cursorvm.com pod.test.cursorvm.com cursor.com api.groq.com perplexity.ai poe.com gateway.ai.cloudflare.com api.jetbrains.ai",
