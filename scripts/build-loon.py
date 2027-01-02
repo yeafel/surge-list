@@ -16,6 +16,7 @@ GROUPS = {
     "anthropic": ["anthropic"],
     "us": ["us"],
     "direct": ["direct", "sukka-domestic", "sukka-direct"],
+    "stock": ["stock"],
     "vpn": ["vpn", "global"],
 }
 DOMAIN_TYPES = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD"}

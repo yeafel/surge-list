@@ -14,7 +14,8 @@
 | 8 | anthropic.list | AI | AI | Claude、Anthropic |
 | 9 | us.list | AI | AI | Cursor、Grok Bot 的 Cursor API 和工作区（cursorvm.com）、其他美国出口服务和开发工具 |
 | 10 | direct.list | DIRECT | DIRECT | 国内 AI、国内服务、媒体、局域网相关域名与直连补充 |
-| 11 | vpn.list | VPN | VPN | 国际 AI、共享登录与支付、普通代理和通用后备 |
+| 11 | stock.list | VPN | VPN | 证券与券商域名及网段（富途、Moomoo、长桥、老虎、嘉信） |
+| 12 | vpn.list | VPN | VPN | 国际 AI、共享登录与支付、普通代理和通用后备 |
 
 订阅示例为 `https://cdn.jsdelivr.net/gh/yeafel/surge-list/rules/dist/meta.list`。推送到 `master` 更新 `rules/dist/*.list` 时，GitHub Actions 会自动刷新 jsDelivr 边缘缓存。原先只订阅 vpn.list 的客户端需补订 rules/dist/telegram.list，放在 vpn.list 之前。Google 媒体走 US，其余 AI 与美国产品走 AI（fallback 首选节点 + 严格验证 US 兜底）。直连例外要排在通用后备之前，因为后备含 .ai、.hk 等顶级域。券商列表继续独立订阅。局域网规则由 Loon 的 LAN 或 Surge 的 SYSTEM 补充。保留各设备的 Tailscale、插件例外、GEOIP 与 FINAL。VPN 只选新加坡节点。
 
