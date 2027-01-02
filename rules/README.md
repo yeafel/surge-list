@@ -17,7 +17,7 @@
 | 11 | stock.list | VPN | VPN | 证券与券商域名及网段（富途、Moomoo、长桥、老虎、嘉信） |
 | 12 | vpn.list | VPN | VPN | 国际 AI、共享登录与支付、普通代理和通用后备 |
 
-订阅示例为 `https://cdn.jsdelivr.net/gh/yeafel/surge-list/rules/dist/meta.list`。推送到 `master` 更新 `rules/dist/*.list` 时，GitHub Actions 会自动刷新 jsDelivr 边缘缓存。原先只订阅 vpn.list 的客户端需补订 rules/dist/telegram.list，放在 vpn.list 之前。Google 媒体走 US，其余 AI 与美国产品走 AI（fallback 首选节点 + 严格验证 US 兜底）。直连例外要排在通用后备之前，因为后备含 .ai、.hk 等顶级域。券商列表继续独立订阅。局域网规则由 Loon 的 LAN 或 Surge 的 SYSTEM 补充。保留各设备的 Tailscale、插件例外、GEOIP 与 FINAL。VPN 只选新加坡节点。
+订阅示例为 `https://cdn.jsdelivr.net/gh/yeafel/surge-list/rules/dist/meta.list`。推送到 `master` 更新 `rules/dist/*.list` 时，GitHub Actions 会自动刷新 jsDelivr 边缘缓存。原先只订阅 vpn.list 的客户端需补订 rules/dist/telegram.list，放在 vpn.list 之前。Google 媒体走 US，其余 AI 与美国产品走 AI（fallback 首选节点 + 严格验证 US 兜底）。直连例外要排在通用后备之前，因为后备含 .ai、.hk 等顶级域。证券与券商规则已整合进 stock.list，排在 direct.list 与 vpn.list 之间。局域网规则由 Loon 的 LAN 或 Surge 的 SYSTEM 补充。保留各设备的 Tailscale、插件例外、GEOIP 与 FINAL。VPN 只选新加坡节点。
 
 四端共用的普通域名直接维护在对应的 src 列表。保留 DOMAIN 与 DOMAIN-SUFFIX 的匹配范围。Project Indigo 的 S3 主机精确命中 us.list，其他 AWS 请求继续由 vpn.list 处理。Gemini 进程规则、Tailscale、Loon 插件直连例外及设备专用规则留在客户端。
 
