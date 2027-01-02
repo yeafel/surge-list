@@ -1,0 +1,25 @@
+name: Purge jsDelivr cache
+on:
+  push:
+    branches: [master]
+    paths: ['rules/dist/*.list']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Purge rules/dist on jsDelivr
+        run: |
+          for f in rules/dist/*.list; do
+            for ref in "" "@master"; do
+              url="https://purge.jsdelivr.net/gh/${{ github.repository }}${ref}/${f}"
+              code=$(curl -sS -o /dev/null -w '%{http_code}' "$url")
+              echo "${code} ${url}"
+              test "$code" -eq 200
+            done
+          done
