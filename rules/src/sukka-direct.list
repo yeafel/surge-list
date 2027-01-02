@@ -1,4 +1,4 @@
-# Sukka, AGPL 3.0, https://ruleset.skk.moe/List/non_ip/direct.conf (2026-12-17, see ../../loon/LICENSE)
+# Sukka, AGPL 3.0, https://ruleset.skk.moe/List/non_ip/direct.conf (2026-12-17, see ../../LICENSE)
 
 DOMAIN-SUFFIX,lan
 DOMAIN-SUFFIX,m2m

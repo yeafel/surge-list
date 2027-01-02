@@ -6,7 +6,7 @@
 
 - `rules/dist/` 下列表直接以 `behavior: classical` + `format: text` 引用（旧根目录 custom-*.list 已于 2027-01-01 删除）。无需复制全部列表或改为 YAML。
 - Sukka 的规则优先使用其官网目录已经发布的 `https://ruleset.skk.moe/Clash/…/*.txt`；不在此镜像维护第三方列表。当前对应 direct/ai/global 官方产物已省略其不支持的 URL/UA 条件。
-- 本目录只为自有 `adblock.list` 生成薄兼容版：`clash/adblock.list`。它保留支持规则的原文、参数和顺序，省略 URL-REGEX / USER-AGENT；**绝不扩大成整域拦截**。
+- 本目录只为自有 `rules/src/reject.list` 生成薄兼容版：`clash/adblock.list`。它保留支持规则的原文、参数和顺序，省略 URL-REGEX / USER-AGENT；**绝不扩大成整域拦截**。
 - 每条省略记录及输入输出 SHA256 见 `adblock-manifest.json`。不支持规则只代表路由核心能力差异，不表示这些 URL 无害。
 
 ## 使用
@@ -44,7 +44,7 @@ python3 scripts/build-clash-adblock.py --check
 python3 tests/build-clash-adblock.test.py
 ```
 
-先修改唯一源 `adblock.list`，再运行生成器并提交产物；不要手工编辑生成版。本脚本不联网、不接触节点订阅，遇到未经审查的规则类型就报错阻止生成。没有自动定时提交任务；上游资源是否更新与客户端 interval 不应混为一谈。
+先修改唯一源 `rules/src/reject.list`，再运行生成器并提交产物；不要手工编辑生成版。本脚本不联网、不接触节点订阅，遇到未经审查的规则类型就报错阻止生成。没有自动定时提交任务；上游资源是否更新与客户端 interval 不应混为一谈。
 
 配置文件中必须另外设置严格 US 白名单与原生 proxy-providers。白名单应依据实际出口及 Google 地区实测，不按旗帜或“美国”字样泛选。新节点/改名/换出口后重新核查。不能用网页200或country信号代替账号真实模型回复。
 
